@@ -1,0 +1,218 @@
+﻿.verifyOtp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding: 20px;
+
+  form {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+
+      .brand {
+        font-size: 22px;
+        font-weight: 800;
+        color: #1dbf73;
+        letter-spacing: -0.5px;
+
+        span {
+          color: #222;
+        }
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: #222;
+        margin: 0;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+      }
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dde1e7;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #222;
+      background: #fafbfc;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: #1dbf73;
+        background: #fff;
+      }
+
+      &::placeholder {
+        color: #bbb;
+      }
+    }
+
+    .otp-input {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-align: center;
+      padding: 14px 10px;
+      color: #1a1a1a;
+    }
+
+    .verify-btn {
+      width: 100%;
+      padding: 13px;
+      background-color: #1dbf73;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 4px;
+
+      &:hover:not(:disabled) {
+        background-color: #19a463;
+      }
+
+      &:disabled {
+        background-color: #a8e6c7;
+        cursor: not-allowed;
+      }
+    }
+
+    .resend-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+
+      span {
+        font-size: 13px;
+        color: #666;
+      }
+
+      .resend-btn {
+        background: none;
+        border: none;
+        color: #1dbf73;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: underline;
+
+        &:hover:not(:disabled) {
+          color: #19a463;
+        }
+
+        &:disabled {
+          color: #aaa;
+          cursor: not-allowed;
+          text-decoration: none;
+        }
+      }
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+
+      &.success {
+        background-color: #e8f8f1;
+        border: 1px solid #1dbf73;
+        color: #117a4b;
+
+        .redirect-note {
+          margin-top: 6px;
+          font-size: 12px;
+          color: #444;
+
+          a {
+            color: #1dbf73;
+            font-weight: 600;
+            text-decoration: none;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+
+      &.error {
+        background-color: #fff2f2;
+        border: 1px solid #e74c3c;
+        color: #c0392b;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+
+      a {
+        color: #1dbf73;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      span {
+        color: #ccc;
+      }
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: #888;
+      background-color: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      padding: 10px 12px;
+      line-height: 1.5;
+
+      strong {
+        color: #555;
+      }
+    }
+  }
+}

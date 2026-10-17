@@ -15,6 +15,8 @@ import Footer from './components/footer/Footer';
 import MyGigs from './pages/myGigs/MyGigs';
 import Pay from './pages/pay/Pay';
 import Success from './pages/success/Success';
+import VerifyOtp from './pages/verifyOtp/VerifyOtp';
+
 function App() {
  const Layout = () => {
   return (
@@ -77,6 +79,10 @@ const router = createBrowserRouter([
       {
         path:"/success",
         element: <Success />
+      },
+      {
+        path:"/verify-otp",
+        element: <VerifyOtp />
       }
     ]
   }

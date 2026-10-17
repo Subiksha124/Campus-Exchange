@@ -36,6 +36,10 @@ const userSchema=new mongoose.Schema({
     type:String,
     required:false,
   },
+  isVerified:{
+    type:Boolean,
+    default:false,
+  },
 },
 {
     timestamps:true

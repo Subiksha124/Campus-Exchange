@@ -47,11 +47,11 @@ function Register() {
     }
 
     try {
-      await newRequest.post("/auth/register", {
+      const res = await newRequest.post("/auth/register", {
         ...user,
         img: url,
       });
-      navigate("/login");
+      navigate("/verify-otp", { state: { email: res.data.email || user.email } });
     } catch (err) {
       console.log(err);
       setError(err.response?.data?.message || err.response?.data || "Registration failed");
