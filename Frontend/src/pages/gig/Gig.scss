@@ -1,9 +1,11 @@
-.gig {
+﻿.gig {
   display: flex;
   justify-content: center;
 
   .container {
-    width: 1400px;
+    width: 100%;
+    max-width: 1300px;
+    box-sizing: border-box;
     padding: 30px 0px;
     display: flex;
     gap: 50px;

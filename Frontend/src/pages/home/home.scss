@@ -1,130 +1,182 @@
-.home {
+﻿.home {
   background-color: #fafbfc;
+  width: 100%;
+  overflow-x: hidden;
 
-  .section-header-home {
-    padding: 40px 20px 10px;
+  .home-section {
+    padding: 50px 20px 40px;
+    width: 100%;
+    box-sizing: border-box;
 
-    .container {
-      width: 100%;
-      max-width: 1300px;
-      margin: 0 auto;
+    .section-title-wrap {
+      max-width: 800px;
+      margin-bottom: 24px;
+
+      .section-kicker {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #145da0;
+        margin-bottom: 6px;
+      }
 
       h2 {
-        font-size: 26px;
+        font-size: 28px;
         font-weight: 800;
         color: #0c2d48;
-        margin: 0 0 6px 0;
+        margin: 0 0 8px 0;
+        line-height: 1.25;
       }
 
       p {
         font-size: 15px;
         color: #64748b;
         margin: 0;
+        line-height: 1.6;
       }
     }
   }
 
-  .features {
+  .features-section {
     background-color: #ffffff;
-    display: flex;
-    justify-content: center;
     padding: 70px 20px;
-    margin: 40px 0;
     border-top: 1px solid #edf2f7;
     border-bottom: 1px solid #edf2f7;
+    width: 100%;
+    box-sizing: border-box;
 
-    .container {
-      width: 100%;
-      max-width: 1300px;
+    .features-content {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 60px;
 
-      .item {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
+      .features-text {
+        flex: 1.2;
 
-        h1 {
-          font-weight: 800;
-          margin-bottom: 10px;
-          color: #0c2d48;
-          font-size: 32px;
-          line-height: 1.3;
+        .section-kicker {
+          display: inline-block;
+          font-size: 12px;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.8px;
+          color: #145da0;
+          margin-bottom: 6px;
         }
 
-        .title {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          font-weight: 700;
-          font-size: 17px;
-          color: #1e293b;
+        h2 {
+          font-size: 32px;
+          font-weight: 800;
+          color: #0c2d48;
+          margin: 0 0 10px 0;
+          line-height: 1.25;
+        }
 
-          img {
-            width: 22px;
-            height: 22px;
+        .features-intro {
+          font-size: 16px;
+          color: #64748b;
+          margin: 0 0 28px 0;
+          line-height: 1.6;
+        }
+
+        .pillar-list {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+
+          .pillar-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+
+            .pillar-icon {
+              font-size: 26px;
+              background: #f1f5f9;
+              padding: 10px;
+              border-radius: 10px;
+              line-height: 1;
+            }
+
+            .pillar-details {
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+
+              h3 {
+                font-size: 17px;
+                font-weight: 700;
+                color: #0c2d48;
+                margin: 0;
+              }
+
+              p {
+                font-size: 14px;
+                color: #64748b;
+                line-height: 1.5;
+                margin: 0;
+              }
+            }
           }
         }
+      }
 
-        p {
-          font-size: 15px;
-          font-weight: 400;
-          color: #64748b;
-          line-height: 24px;
-          margin: 0 0 10px 0;
-        }
+      .features-card-wrap {
+        flex: 0.9;
+        display: flex;
+        justify-content: center;
 
-        &.feature-graphic {
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .campus-highlight-card {
+          background: linear-gradient(135deg, #0c2d48 0%, #145da0 100%);
+          color: white;
+          padding: 40px 32px;
+          border-radius: 16px;
+          box-shadow: 0 20px 40px rgba(12, 45, 72, 0.15);
+          width: 100%;
+          max-width: 420px;
+          box-sizing: border-box;
 
-          .campus-badge-box {
-            background: linear-gradient(135deg, #0c2d48 0%, #145da0 100%);
+          .card-badge {
+            display: inline-block;
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(46, 213, 115, 0.3);
+          }
+
+          h3 {
+            font-size: 24px;
+            font-weight: 800;
             color: white;
-            padding: 40px 32px;
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(12, 45, 72, 0.2);
-            text-align: center;
-            max-width: 440px;
+            margin: 0 0 12px 0;
+          }
 
-            .badge-icon {
-              font-size: 48px;
-              margin-bottom: 12px;
-            }
+          p {
+            font-size: 14px;
+            color: #d1e8ff;
+            line-height: 1.6;
+            margin: 0 0 26px 0;
+          }
 
-            h3 {
-              font-size: 22px;
-              font-weight: 700;
-              margin: 0 0 12px 0;
+          .highlight-cta {
+            background-color: #2ed573;
+            color: #0c2d48;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background-color: #26af5f;
               color: white;
-            }
-
-            p {
-              color: #d1e8ff;
-              font-size: 14px;
-              line-height: 1.6;
-              margin-bottom: 24px;
-            }
-
-            .cta-btn {
-              background-color: #2ed573;
-              color: #0c2d48;
-              border: none;
-              padding: 12px 28px;
-              border-radius: 8px;
-              font-weight: 700;
-              font-size: 15px;
-              cursor: pointer;
-              transition: all 0.2s;
-
-              &:hover {
-                background-color: #26af5f;
-                color: white;
-              }
             }
           }
         }
@@ -134,8 +186,18 @@
 }
 
 @media (max-width: 900px) {
-  .home .features .container {
-    flex-direction: column;
-    gap: 40px;
+  .home {
+    .features-section {
+      padding: 40px 16px;
+
+      .features-content {
+        flex-direction: column;
+        gap: 40px;
+
+        .features-card-wrap {
+          width: 100%;
+        }
+      }
+    }
   }
 }

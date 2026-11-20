@@ -1,6 +1,6 @@
-import TrustedBy from "../../components/trustedBy/TrustedBy";
-import React from "react";
+﻿import React from "react";
 import Featured from "../../components/featured/Featured";
+import TrustedBy from "../../components/trustedBy/TrustedBy";
 import Slide from "../../components/slide/Slide";
 import CatCard from "../../components/catCard/CatCard";
 import { cards, projects } from "../../data";
@@ -16,77 +16,93 @@ const Home = () => {
       <Featured />
       <TrustedBy />
 
-      {/* Popular campus categories carousel */}
-      <div className="section-header-home">
+      {/* Services Categories Section */}
+      <section className="home-section">
         <div className="container">
-          <h2>Browse Services by Academic Field</h2>
-          <p>Find trusted help from peers in your university or neighboring campuses</p>
-        </div>
-      </div>
-
-      <Slide navigation loop spaceBetween={20} slidesPerView={4}>
-        {cards.map((card) => (
-          <CatCard key={card.id} card={card} />
-        ))}
-      </Slide>
-
-      {/* Value pillars section */}
-      <div className="features">
-        <div className="container">
-          <div className="item">
-            <h1>Why university students choose CampusExchange</h1>
-
-            <div className="title">
-              <img src="/img/check.png" alt="" />
-              Strict University Email Verification
-            </div>
-            <p>
-              Only students with verified institutional email domains (.edu, .ac.in) can publish services and transact safely.
-            </p>
-
-            <div className="title">
-              <img src="/img/check.png" alt="" />
-              In-Person &amp; Remote Flexibility
-            </div>
-            <p>
-              Coordinate tutoring in the university library, dorm moving help across campus, or remote project debugging.
-            </p>
-
-            <div className="title">
-              <img src="/img/check.png" alt="" />
-              Direct Student-to-Student Communication
-            </div>
-            <p>
-              Direct chat and transparent order lifecycle: requests must be explicitly accepted by the service provider before work starts.
-            </p>
-          </div>
-
-          <div className="item feature-graphic">
-            <div className="campus-badge-box">
-              <div className="badge-icon">ðŸŽ“</div>
-              <h3>Empowering Student Freelancers</h3>
-              <p>Monetize your academic strengths, earn on your own schedule, and build real project credentials for placement interviews.</p>
-              <Link to="/register">
-                <button className="cta-btn">Join CampusExchange</button>
-              </Link>
-            </div>
+          <div className="section-title-wrap">
+            <span className="section-kicker">Academic &amp; Campus Categories</span>
+            <h2>Explore Student Services</h2>
+            <p>Connect with peers offering tutoring, technical help, coursework assistance, and campus support.</p>
           </div>
         </div>
-      </div>
 
-      {/* Featured peer projects */}
-      <div className="section-header-home">
+        <Slide navigation loop spaceBetween={20} slidesPerView={4}>
+          {cards.map((card) => (
+            <CatCard key={card.id} card={card} />
+          ))}
+        </Slide>
+      </section>
+
+      {/* Why CampusExchange Section */}
+      <section className="features-section">
         <div className="container">
-          <h2>Peer Highlights &amp; Student Portfolios</h2>
-          <p>Real coursework tutoring, software mentoring, and creative projects completed by fellow students</p>
-        </div>
-      </div>
+          <div className="features-content">
+            <div className="features-text">
+              <span className="section-kicker">Built for Students</span>
+              <h2>Why Students Trust CampusExchange</h2>
+              <p className="features-intro">
+                A dedicated peer-to-peer ecosystem designed to make university collaboration safe, verifiable, and mutually beneficial.
+              </p>
 
-      <Slide navigation loop spaceBetween={20} slidesPerView={4}>
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </Slide>
+              <div className="pillar-list">
+                <div className="pillar-item">
+                  <div className="pillar-icon">🎓</div>
+                  <div className="pillar-details">
+                    <h3>Verified University Credentials</h3>
+                    <p>Registration and logins are strictly verified through official institutional email addresses (.edu, .ac.in) via OTP.</p>
+                  </div>
+                </div>
+
+                <div className="pillar-item">
+                  <div className="pillar-icon">📍</div>
+                  <div className="pillar-details">
+                    <h3>On-Campus &amp; Remote Flexibility</h3>
+                    <p>Meet in the university library for exam prep, get in-person dorm moving help, or collaborate online via code review.</p>
+                  </div>
+                </div>
+
+                <div className="pillar-item">
+                  <div className="pillar-icon">🛡️</div>
+                  <div className="pillar-details">
+                    <h3>Controlled Order Acceptance</h3>
+                    <p>Service providers review and explicitly accept or decline booking requests before any commitment or payment.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="features-card-wrap">
+              <div className="campus-highlight-card">
+                <div className="card-badge">Campus Creator</div>
+                <h3>Offer Your Skills On Campus</h3>
+                <p>
+                  Earn on your own academic schedule, build a portfolio of peer reviews, and gain real-world experience for campus placement interviews.
+                </p>
+                <Link to="/register">
+                  <button className="highlight-cta">Get Started Free</button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Peer Highlights & Student Portfolios */}
+      <section className="home-section">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="section-kicker">Student Spotlights</span>
+            <h2>Recent Campus Peer Projects</h2>
+            <p>Browse successful tutoring sessions, software mentorships, and creative projects completed by fellow students.</p>
+          </div>
+        </div>
+
+        <Slide navigation loop spaceBetween={20} slidesPerView={4}>
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </Slide>
+      </section>
     </div>
   );
 };

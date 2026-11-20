@@ -1,4 +1,32 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+}
+
 .link {
   text-decoration: none;
   color: inherit;
+}
+
+/* Global responsive container rule: prevents any fixed-width elements from clipping or causing horizontal scroll on zoom */
+.container {
+  width: 100% !important;
+  max-width: 1300px !important;
+  box-sizing: border-box !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
 }
