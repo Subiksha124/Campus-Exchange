@@ -58,6 +58,10 @@ const router = createBrowserRouter([
         element: <Add />
       },
       {
+        path:"/edit-gig/:id",
+        element: <Add />
+      },
+      {
         path:"/login",
         element: <Login />
       },

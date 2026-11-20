@@ -82,7 +82,7 @@ function Gig() {
                     }}
                     title="Verified Student"
                   >
-                    ✓ Verified Student
+                    âœ“ Verified Student
                   </span>
                 )}
                 {!isNaN(data.totalStars / data.starNumber) && (
@@ -144,7 +144,7 @@ function Gig() {
                             border: "1px solid #1dbf73",
                           }}
                         >
-                          ✓ Verified Student
+                          âœ“ Verified Student
                         </span>
                       )}
                     </div>

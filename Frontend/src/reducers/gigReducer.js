@@ -1,7 +1,7 @@
 export const INITIAL_STATE = {
   userId: JSON.parse(localStorage.getItem("currentUser"))?._id,
   title: "",
-  cat: "",
+  cat: "tutoring",
   cover: "",
   images: [],
   desc: "",
@@ -11,10 +11,17 @@ export const INITIAL_STATE = {
   revisionNumber: 0,
   features: [],
   price: 0,
+  campus: JSON.parse(localStorage.getItem("currentUser"))?.university || "",
+  deliveryType: "online",
 };
 
 export const gigReducer = (state, action) => {
   switch (action.type) {
+    case "SET_GIG":
+      return {
+        ...state,
+        ...action.payload,
+      };
     case "CHANGE_INPUT":
       return {
         ...state,
