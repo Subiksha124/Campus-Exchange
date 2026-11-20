@@ -81,41 +81,65 @@ function Navbar() {
       <div className="container">
         <div className="logo">
           <Link className="link" to="/">
+            <span className="logo-badge">🎓</span>
             <span className="text">CampusExchange</span>
           </Link>
-          <span className="dot">.</span>
         </div>
+
         <div className="links">
-          <span>Campus Community</span>
-          <span>Explore</span>
-          {!currentUser?.isSeller && <span>Become a Seller</span>}
+          <Link className="link nav-item" to="/gigs">
+            <span>Explore Services</span>
+          </Link>
+          <Link className="link nav-item" to="/gigs?cat=tutoring">
+            <span>Tutoring</span>
+          </Link>
+          <Link className="link nav-item" to="/gigs?cat=coding">
+            <span>Tech Support</span>
+          </Link>
+
+          {!currentUser?.isSeller && currentUser && (
+            <Link className="link nav-item" to="/profile">
+              <span className="seller-callout">Offer a Service</span>
+            </Link>
+          )}
+
           {currentUser ? (
             <div className="user" onClick={() => setOpen(!open)}>
               <img
                 src={
                   currentUser?.img ||
-                  "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg"
+                  "/img/noavatar.jpg"
                 }
                 alt=""
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg";
+                }}
               />
-              <span>{currentUser?.username}</span>
+              <div className="user-details-nav">
+                <span className="username-text">{currentUser?.username}</span>
+                {currentUser?.isVerified && (
+                  <span className="verified-mini">✓ Verified</span>
+                )}
+              </div>
+
               {open && (
                 <div className="options" onClick={(e) => e.stopPropagation()}>
+                  <Link className="link" to="/profile" onClick={() => setOpen(false)}>
+                    My Student Profile
+                  </Link>
                   {currentUser.isSeller && (
                     <>
                       <Link className="link" to="/mygigs" onClick={() => setOpen(false)}>
-                        Gigs
+                        My Published Services
                       </Link>
                       <Link className="link" to="/add" onClick={() => setOpen(false)}>
-                        Add New Gig
+                        Publish New Service
                       </Link>
                     </>
                   )}
-                  <Link className="link" to="/profile" onClick={() => setOpen(false)}>
-                    Profile
-                  </Link>
                   <Link className="link" to="/orders" onClick={() => setOpen(false)}>
-                    Orders
+                    My Orders
                   </Link>
                   <Link className="link" to="/messages" onClick={() => setOpen(false)}>
                     Messages
@@ -126,11 +150,11 @@ function Navbar() {
                     </span>
                   )}
                   <span
-                    className="link"
+                    className="link logout-link"
                     onClick={handleLogout}
                     style={{
                       cursor: isLoggingOut ? "not-allowed" : "pointer",
-                      color: isLoggingOut ? "#aaa" : "inherit",
+                      color: isLoggingOut ? "#aaa" : "#e74c3c",
                     }}
                   >
                     {isLoggingOut ? "Logging out..." : "Logout"}
@@ -141,48 +165,38 @@ function Navbar() {
           ) : (
             <>
               <Link className="link" to="/login">
-                <span>Sign in</span>
+                <span>Sign In</span>
               </Link>
               <Link className="link" to="/register">
-                <button>Join</button>
+                <button className="join-btn">Register with University Email</button>
               </Link>
             </>
           )}
         </div>
       </div>
+
       {(active || pathname !== "/") && (
         <>
-          <hr />
-          <div className="menu">
-            <Link className="link menuLink" to="/">
-              Graphics & Design
+          <div className="category-subnav">
+            <Link className="link menuLink" to="/gigs?cat=tutoring">
+              📚 Tutoring & Academics
             </Link>
-            <Link className="link menuLink" to="/">
-              Video & Animation
+            <Link className="link menuLink" to="/gigs?cat=coding">
+              💻 Coding & Tech
             </Link>
-            <Link className="link menuLink" to="/">
-              Writing & Translation
+            <Link className="link menuLink" to="/gigs?cat=writing">
+              ✍️ Writing & Editing
             </Link>
-            <Link className="link menuLink" to="/">
-              AI Services
+            <Link className="link menuLink" to="/gigs?cat=design">
+              🎨 Design & Media
             </Link>
-            <Link className="link menuLink" to="/">
-              Digital Marketing
+            <Link className="link menuLink" to="/gigs?cat=campus-errands">
+              📦 Campus Errands & Moving
             </Link>
-            <Link className="link menuLink" to="/">
-              Music & Audio
-            </Link>
-            <Link className="link menuLink" to="/">
-              Programming & Tech
-            </Link>
-            <Link className="link menuLink" to="/">
-              Business
-            </Link>
-            <Link className="link menuLink" to="/">
-              Lifestyle
+            <Link className="link menuLink" to="/gigs?cat=music">
+              🎵 Music & Audio
             </Link>
           </div>
-          <hr />
         </>
       )}
     </div>

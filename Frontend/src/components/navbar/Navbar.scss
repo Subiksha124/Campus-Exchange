@@ -2,52 +2,134 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #013914;
+  background-color: #0c2d48;
   color: white;
   position: sticky;
   top: 0;
   z-index: 999;
-  transition: 0.5s all ease;
+  transition: 0.3s all ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   &.active {
-    background-color: white;
-    color: black;
+    background-color: #ffffff;
+    color: #1a202c;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid #e2e8f0;
 
-    button {
-      background-color: white !important;
-      color: #1dbf73 !important;
-      border: 1px solid #1dbf73 !important;
+    .logo .text {
+      color: #0c2d48;
+    }
+
+    .links .nav-item span {
+      color: #4a5568;
+
+      &:hover {
+        color: #145da0;
+      }
+    }
+
+    .join-btn {
+      background-color: #145da0 !important;
+      color: white !important;
+      border: none !important;
+
+      &:hover {
+        background-color: #0c2d48 !important;
+      }
+    }
+
+    .user-details-nav .username-text {
+      color: #1a202c;
+    }
+
+    .category-subnav {
+      background-color: #f8fafc;
+      border-top: 1px solid #edf2f7;
+
+      .menuLink {
+        color: #4b5563;
+
+        &:hover {
+          color: #145da0;
+        }
+      }
     }
   }
 
   .container {
-    width: 1400px;
+    width: 100%;
+    max-width: 1300px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 0px;
+    padding: 16px 20px;
 
     .logo {
-      font-size: 34px;
-      font-weight: bold;
+      a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .logo-badge {
+        font-size: 24px;
+      }
 
       .text {
-      }
-
-      .dot {
-        font-weight: bold;
-        color: #1dbf73;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: white;
       }
     }
+
     .links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-family: "Montserrat", sans-serif;
+      gap: 22px;
       font-weight: 500;
+      font-size: 14px;
 
-      span {
-        white-space: nowrap;
+      .nav-item {
+        text-decoration: none;
+        color: inherit;
+
+        span {
+          color: #d1e8ff;
+          transition: color 0.2s;
+
+          &:hover {
+            color: #2ed573;
+          }
+        }
+      }
+
+      .seller-callout {
+        background: rgba(46, 213, 115, 0.15);
+        color: #2ed573 !important;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        border: 1px solid rgba(46, 213, 115, 0.3);
+      }
+
+      .join-btn {
+        background-color: #2ed573;
+        color: #0c2d48;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background-color: #26af5f;
+          color: white;
+        }
       }
 
       .user {
@@ -58,60 +140,94 @@
         position: relative;
 
         img {
-          width: 32px;
-          height: 32px;
+          width: 38px;
+          height: 38px;
           border-radius: 50%;
           object-fit: cover;
+          border: 2px solid #2ed573;
+        }
+
+        .user-details-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+
+          .username-text {
+            font-size: 14px;
+            font-weight: 600;
+          }
+
+          .verified-mini {
+            font-size: 10px;
+            color: #2ed573;
+            font-weight: 700;
+          }
         }
 
         .options {
           position: absolute;
           top: 50px;
           right: 0;
-          padding: 20px;
+          padding: 12px;
           background-color: white;
           border-radius: 10px;
-          z-index: 999;
-          border: 1px solid lightgrey;
+          border: 1px solid #e2e8f0;
           display: flex;
           flex-direction: column;
           gap: 10px;
-          width: 200px;
-          font-weight: 300;
-          color: gray;
-        }
-      }
+          color: #333;
+          width: 220px;
+          font-weight: 400;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 
-      button {
-        color: white;
-        padding: 10px 20px;
-        border-radius: 5px;
-        border: 1px solid white;
-        background-color: transparent;
-        cursor: pointer;
+          a, span {
+            color: #4a5568;
+            font-size: 13px;
+            text-decoration: none;
+            padding: 6px 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
 
-        &:hover {
-          background-color: #1dbf73;
-          border-color: #1dbf73;
+            &:hover {
+              background-color: #f1f5f9;
+              color: #0c2d48;
+              font-weight: 600;
+            }
+          }
+
+          .logout-link {
+            border-top: 1px solid #edf2f7;
+            padding-top: 8px;
+          }
         }
       }
     }
   }
 
-  hr {
-    width: calc(100% - 2px);
-    height: 0;
-    border-top: 0.5px solid #ebe9e9;
-    border-bottom: 0.5px solid #ebe9e9;
-  }
-
-  .menu {
-    width: 1400px;
-    padding: 10px 0px;
+  .category-subnav {
+    width: 100%;
     display: flex;
-    justify-content: space-between;
-    color: gray;
-    font-weight: 300;
-    font-family: "Montserrat", sans-serif;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+    white-space: nowrap;
+
+    .menuLink {
+      color: #d1e8ff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: all 0.2s;
+
+      &:hover {
+        color: #2ed573;
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
   }
 }
