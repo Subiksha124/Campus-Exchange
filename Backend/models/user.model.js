@@ -40,6 +40,25 @@ const userSchema=new mongoose.Schema({
     type:Boolean,
     default:false,
   },
+  department:{
+    type:String,
+    required:false,
+    trim:true,
+  },
+  studyYear:{
+    type:String,
+    required:false,
+    trim:true,
+  },
+  university:{
+    type:String,
+    required:false,
+    trim:true,
+  },
+  skills:{
+    type:[String],
+    default:[],
+  },
 },
 {
     timestamps:true

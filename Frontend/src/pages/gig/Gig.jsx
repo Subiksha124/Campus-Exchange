@@ -58,12 +58,33 @@ function Gig() {
               "Something went wrong!"
             ) : (
               <div className="user">
-                <img
-                  className="pp"
-                  src={dataUser.img || "/img/noavatar.jpg"}
-                  alt=""
-                />
-                <span>{dataUser.username}</span>
+                <Link to={`/profile/${dataUser._id}`} style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "inherit" }}>
+                  <img
+                    className="pp"
+                    src={dataUser.img || "/img/noavatar.jpg"}
+                    alt=""
+                  />
+                  <span style={{ fontWeight: 600 }}>{dataUser.username}</span>
+                </Link>
+                {dataUser.isVerified && (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "3px",
+                      backgroundColor: "#e8f8f1",
+                      color: "#117a4b",
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      padding: "2px 7px",
+                      borderRadius: "12px",
+                      border: "1px solid #1dbf73",
+                    }}
+                    title="Verified Student"
+                  >
+                    ✓ Verified Student
+                  </span>
+                )}
                 {!isNaN(data.totalStars / data.starNumber) && (
                   <div className="stars">
                     {Array(Math.round(data.totalStars / data.starNumber))
@@ -100,9 +121,33 @@ function Gig() {
               <div className="seller">
                 <h2>About The Seller</h2>
                 <div className="user">
-                  <img src={dataUser.img || "/img/noavatar.jpg"} alt="" />
+                  <Link to={`/profile/${dataUser._id}`}>
+                    <img src={dataUser.img || "/img/noavatar.jpg"} alt="" />
+                  </Link>
                   <div className="info">
-                    <span>{dataUser.username}</span>
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                      <Link to={`/profile/${dataUser._id}`} style={{ textDecoration: "none", color: "inherit", fontWeight: 700, fontSize: "16px" }}>
+                        {dataUser.username}
+                      </Link>
+                      {dataUser.isVerified && (
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "3px",
+                            backgroundColor: "#e8f8f1",
+                            color: "#117a4b",
+                            fontSize: "11px",
+                            fontWeight: 700,
+                            padding: "2px 7px",
+                            borderRadius: "12px",
+                            border: "1px solid #1dbf73",
+                          }}
+                        >
+                          ✓ Verified Student
+                        </span>
+                      )}
+                    </div>
                     {!isNaN(data.totalStars / data.starNumber) && (
                       <div className="stars">
                         {Array(Math.round(data.totalStars / data.starNumber))
@@ -115,7 +160,9 @@ function Gig() {
                         </span>
                       </div>
                     )}
-                    <button>Contact Me</button>
+                    <Link to={`/profile/${dataUser._id}`} style={{ textDecoration: "none" }}>
+                      <button style={{ cursor: "pointer" }}>View Student Profile</button>
+                    </Link>
                   </div>
                 </div>
                 <div className="box">

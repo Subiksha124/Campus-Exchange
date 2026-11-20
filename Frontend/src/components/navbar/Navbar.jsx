@@ -111,6 +111,9 @@ function Navbar() {
                       </Link>
                     </>
                   )}
+                  <Link className="link" to="/profile" onClick={() => setOpen(false)}>
+                    Profile
+                  </Link>
                   <Link className="link" to="/orders" onClick={() => setOpen(false)}>
                     Orders
                   </Link>

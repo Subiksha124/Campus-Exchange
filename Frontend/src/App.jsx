@@ -16,6 +16,7 @@ import MyGigs from './pages/myGigs/MyGigs';
 import Pay from './pages/pay/Pay';
 import Success from './pages/success/Success';
 import VerifyOtp from './pages/verifyOtp/VerifyOtp';
+import Profile from './pages/profile/Profile';
 
 function App() {
  const Layout = () => {
@@ -83,6 +84,14 @@ const router = createBrowserRouter([
       {
         path:"/verify-otp",
         element: <VerifyOtp />
+      },
+      {
+        path:"/profile",
+        element: <Profile />
+      },
+      {
+        path:"/profile/:id",
+        element: <Profile />
       }
     ]
   }

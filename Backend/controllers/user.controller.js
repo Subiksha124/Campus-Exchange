@@ -27,3 +27,76 @@ export const getUser = async (req, res, next) => {
     next(err);
   }
 };
+
+export const updateUser = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (!user) return next(createError(404, "User not found!"));
+
+    // Strict ownership enforcement: authenticated userId must match target user._id
+    if (req.userId !== user._id.toString()) {
+      return next(createError(403, "You can update only your own profile!"));
+    }
+
+    // Explicit allowlist of editable student profile fields
+    const {
+      username,
+      desc,
+      country,
+      phone,
+      img,
+      department,
+      studyYear,
+      university,
+      skills,
+    } = req.body;
+
+    const updates = {};
+
+    // Validate and sanitize username if provided
+    if (typeof username === "string") {
+      const trimmed = username.trim();
+      if (!trimmed) {
+        return next(createError(400, "Username cannot be empty."));
+      }
+      if (trimmed !== user.username) {
+        // Check uniqueness if changing username
+        const existing = await User.findOne({ username: trimmed });
+        if (existing && existing._id.toString() !== user._id.toString()) {
+          return next(createError(409, "Username is already taken."));
+        }
+        updates.username = trimmed;
+      }
+    }
+
+    if (typeof desc === "string") updates.desc = desc.trim();
+    if (typeof country === "string") updates.country = country.trim();
+    if (typeof phone === "string") updates.phone = phone.trim();
+    if (typeof img === "string") updates.img = img.trim();
+    if (typeof department === "string") updates.department = department.trim();
+    if (typeof studyYear === "string") updates.studyYear = studyYear.trim();
+    if (typeof university === "string") updates.university = university.trim();
+
+    // Skills: accept array or comma-separated string, clean & sanitize
+    if (Array.isArray(skills)) {
+      updates.skills = skills
+        .map((s) => (typeof s === "string" ? s.trim() : ""))
+        .filter(Boolean);
+    } else if (typeof skills === "string") {
+      updates.skills = skills
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    // Apply only permitted updates
+    Object.assign(user, updates);
+    const updatedUser = await user.save();
+
+    // Never return password in the response
+    const { password, ...info } = updatedUser._doc;
+    res.status(200).json(info);
+  } catch (err) {
+    next(err);
+  }
+};
