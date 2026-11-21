@@ -1,17 +1,25 @@
-import React from 'react'
-import "./CatCard.scss"
-import {Link} from "react-router-dom"
+﻿import React from 'react';
+import "./CatCard.scss";
+import { Link } from "react-router-dom";
 
-const CatCard =({card})=>{
-    console.log(card);
-    return(
-        <Link to="/gigs?cat=design" >
-        <div className='catCard'>
-            <img src={card.img} alt={card.name} />
-            <span className="desc">{card.desc}</span>
-            <span className="title">{card.title}</span>
+const CatCard = ({ card }) => {
+  const targetCategory = card.cat || "tutoring";
+
+  return (
+    <Link to={`/gigs?cat=${targetCategory}`} className="link">
+      <div className="catCard">
+        <div className="card-image-wrapper">
+          <img src={card.img} alt={card.title} />
+          <div className="overlay-gradient"></div>
         </div>
-        </Link>
-    );
-}
+        <div className="card-content">
+          <span className="desc">{card.desc}</span>
+          <span className="title">{card.title}</span>
+          <span className="explore-tag">Explore &rarr;</span>
+        </div>
+      </div>
+    </Link>
+  );
+};
+
 export default CatCard;
