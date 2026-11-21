@@ -1,5 +1,4 @@
-import mongoose from "mongoose";
-
+﻿import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
   {
@@ -22,10 +21,27 @@ const orderSchema = new mongoose.Schema(
     sellerId: {
       type: String,
       required: true,
+      index: true,
     },
     buyerId: {
       type: String,
       required: true,
+      index: true,
+    },
+    status: {
+      type: String,
+      enum: ["pending", "accepted", "in_progress", "completed", "rejected", "cancelled"],
+      default: "pending",
+      index: true,
+    },
+    notes: {
+      type: String,
+      default: "",
+    },
+    paymentMethod: {
+      type: String,
+      enum: ["campus_exchange", "cash_on_delivery", "stripe"],
+      default: "campus_exchange",
     },
     isCompleted: {
       type: Boolean,
@@ -33,7 +49,8 @@ const orderSchema = new mongoose.Schema(
     },
     payment_intent: {
       type: String,
-      required: true,
+      required: false,
+      default: "campus_order",
     },
   },
   {

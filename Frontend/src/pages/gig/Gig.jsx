@@ -1,9 +1,10 @@
-import React from "react";
+﻿import React, { useState } from "react";
 import "./Gig.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import { Link, useParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 import newRequest from "../../utils/newRequest";
 import Reviews from "../../components/reviews/Reviews";
 
@@ -13,7 +14,41 @@ import "swiper/css/pagination";
 
 
 function Gig() {
-   const { id } = useParams();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+  const [bookingNotes, setBookingNotes] = useState("");
+  const [bookingError, setBookingError] = useState(null);
+
+  const bookMutation = useMutation({
+    mutationFn: () =>
+      newRequest.post("/orders/book/" + id, {
+        notes: bookingNotes,
+        paymentMethod: "campus_exchange",
+      }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["orders"]);
+      navigate("/orders");
+    },
+    onError: (err) => {
+      setBookingError(
+        err.response?.data?.message ||
+          err.response?.data ||
+          "Failed to submit booking request."
+      );
+    },
+  });
+
+  const handleBooking = () => {
+    if (!currentUser) {
+      navigate("/login");
+      return;
+    }
+    setBookingError(null);
+    bookMutation.mutate();
+  };
 
   const { isLoading, error, data } = useQuery({
     queryKey: ["gig"],
@@ -82,7 +117,7 @@ function Gig() {
                     }}
                     title="Verified Student"
                   >
-                    Ã¢Å“â€œ Verified Student
+                    ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Verified Student
                   </span>
                 )}
                 {!isNaN(data.totalStars / data.starNumber) && (
@@ -144,7 +179,7 @@ function Gig() {
                             border: "1px solid #1dbf73",
                           }}
                         >
-                          Ã¢Å“â€œ Verified Student
+                          ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Verified Student
                         </span>
                       )}
                     </div>
