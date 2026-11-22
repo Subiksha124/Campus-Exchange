@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import "./GigCard.scss";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -38,7 +38,7 @@ const GigCard = ({ item }) => {
                   }}
                   title="Verified Student"
                 >
-                  ✓ Verified
+                  âœ“ Verified
                 </span>
               )}
             </div>
@@ -48,7 +48,7 @@ const GigCard = ({ item }) => {
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", margin: "6px 0", fontSize: "11px" }}>
               {item.campus && (
                 <span style={{ background: "#f3f4f6", color: "#374151", padding: "2px 6px", borderRadius: "4px" }}>
-                  📍 {item.campus}
+                  ðŸ“ {item.campus}
                 </span>
               )}
               {item.deliveryType && (
