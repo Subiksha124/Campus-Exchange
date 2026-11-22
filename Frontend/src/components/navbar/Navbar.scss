@@ -10,15 +10,16 @@
   transition: 0.3s all ease;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
+  
   &.active {
-    background-color: #ffffff;
-    color: #1a202c;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #1a202c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #e2e8f0;
 
-    .logo .text {
-      color: #0c2d48;
-    }
+  .logo .text {
+    color: #4a5568 !important;
+  }
 
     .links .nav-item span {
       color: #4a5568;
@@ -231,3 +232,4 @@
     }
   }
 }
+
