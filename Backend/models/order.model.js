@@ -1,4 +1,4 @@
-﻿import mongoose from "mongoose";
+import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
   {
@@ -58,4 +58,5 @@ const orderSchema = new mongoose.Schema(
   }
 );
 
+orderSchema.index({ sellerId: 1, buyerId: 1, status: 1 });
 export default mongoose.model("Order", orderSchema);

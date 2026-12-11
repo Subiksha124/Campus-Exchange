@@ -2,6 +2,7 @@ import express from 'express'
 import dotenv from 'dotenv'
 import cors from 'cors'
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
 import mongoose from 'mongoose'
 import connectDB from './config/db.js';
 dotenv.config();
@@ -23,6 +24,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(helmet());
 app.use(cookieParser());
 
 app.use("/api/auth",authRoute);

@@ -1,4 +1,4 @@
-﻿import createError from "../utils/createError.js";
+import createError from "../utils/createError.js";
 import Review from "../models/review.model.js";
 import Gig from "../models/gig.model.js";
 import Order from "../models/order.model.js";
@@ -58,9 +58,21 @@ export const createReview = async (req, res, next) => {
     const savedReview = await newReview.save();
 
     // 6. Automatically update aggregate stars and count on the Gig
-    await Gig.findByIdAndUpdate(gigId, {
-      $inc: { totalStars: starNum, starNumber: 1 },
-    });
+    await Gig.findByIdAndUpdate(gigId, [
+      {
+        $set: {
+          totalStars: { $add: ["$totalStars", starNum] },
+          starNumber: { $add: ["$starNumber", 1] },
+        },
+      },
+      {
+        $set: {
+          avgRating: {
+            $cond: [{ $gt: ["$starNumber", 0] }, { $divide: ["$totalStars", "$starNumber"] }, 0],
+          },
+        },
+      },
+    ]);
 
     res.status(201).json(savedReview);
   } catch (err) {

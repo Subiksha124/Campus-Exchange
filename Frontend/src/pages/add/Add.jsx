@@ -67,27 +67,34 @@ const Add = () => {
     e.target[0].value = "";
   };
 
+  const uploadSelectedImages = async () => {
+    let cover = state.cover;
+    if (singleFile) {
+      cover = await upload(singleFile);
+    }
+
+    let images = state.images || [];
+    if (files.length > 0) {
+      const uploadedImages = await Promise.all(
+        [...files].map(async (file) => {
+          const url = await upload(file);
+          return url;
+        })
+      );
+      images = [...images, ...uploadedImages];
+    }
+
+    dispatch({ type: "ADD_IMAGES", payload: { cover, images } });
+    setSingleFile(undefined);
+    setFiles([]);
+    return { cover, images };
+  };
+
   const handleUpload = async () => {
     setUploading(true);
     setFeedback({ error: null, success: null });
     try {
-      let cover = state.cover;
-      if (singleFile) {
-        cover = await upload(singleFile);
-      }
-
-      let images = state.images || [];
-      if (files.length > 0) {
-        const uploadedImages = await Promise.all(
-          [...files].map(async (file) => {
-            const url = await upload(file);
-            return url;
-          })
-        );
-        images = [...images, ...uploadedImages];
-      }
-
-      dispatch({ type: "ADD_IMAGES", payload: { cover, images } });
+      await uploadSelectedImages();
       setFeedback({ error: null, success: "Images uploaded successfully!" });
     } catch (err) {
       console.error(err);
@@ -123,13 +130,32 @@ const Add = () => {
     },
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!state.title || !state.desc || !state.cat || !state.shortTitle || !state.shortDesc) {
+    setFeedback({ error: null, success: null });
+
+    if (!state.title?.trim() || !state.desc?.trim() || !state.cat || !state.shortTitle?.trim() || !state.shortDesc?.trim()) {
       setFeedback({ error: "Please fill in all required title, category, and description fields.", success: null });
       return;
     }
-    mutation.mutate(state);
+
+    let payload = { ...state };
+    if (singleFile || files.length > 0) {
+      setUploading(true);
+      try {
+        const uploaded = await uploadSelectedImages();
+        payload = { ...payload, cover: uploaded.cover, images: uploaded.images };
+      } catch (err) {
+        console.error(err);
+        setFeedback({ error: "Image upload failed. Please try again or publish without an image.", success: null });
+        setUploading(false);
+        return;
+      } finally {
+        setUploading(false);
+      }
+    }
+
+    mutation.mutate(payload);
   };
 
   if (isEditMode && loadingGig) {

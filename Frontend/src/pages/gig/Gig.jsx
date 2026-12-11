@@ -51,7 +51,7 @@ function Gig() {
   };
 
   const { isLoading, error, data } = useQuery({
-    queryKey: ["gig"],
+    queryKey: ["gig",id],
     queryFn: () =>
       newRequest.get(`/gigs/single/${id}`).then((res) => {
         return res.data;
@@ -60,13 +60,14 @@ function Gig() {
 
   
   const userId = data?.userId;
-  
+  const isOwner=Boolean(currentUser?._id && currentUser?._id === userId);
+
    const {
     isLoading: isLoadingUser,
     error: errorUser,
     data: dataUser,
   } = useQuery({
-    queryKey: ["user"],
+    queryKey: ["user",userId],
     queryFn: () =>
       newRequest.get(`/users/${userId}`).then((res) => {
         return res.data;
@@ -239,7 +240,7 @@ function Gig() {
             <div className="details">
               <div className="item">
                 <img src="/img/clock.png" alt="" />
-                <span>{data.deliveryDate} Days Delivery</span>
+                <span>{data.deliveryTime} Days Delivery</span>
               </div>
               <div className="item">
                 <img src="/img/recycle.png" alt="" />
@@ -254,9 +255,54 @@ function Gig() {
                 </div>
               ))}
             </div>
-            <Link to={`/pay/${id}`}>
-            <button>Continue</button>
-            </Link>
+            
+{!isOwner && (
+  <textarea
+    placeholder="Add booking notes (preferred time, campus spot, or requirements)..."
+    value={bookingNotes}
+    onChange={(e) => setBookingNotes(e.target.value)}
+    rows={3}
+    style={{
+      width: "100%",
+      padding: "10px",
+      borderRadius: "6px",
+      border: "1px solid #cbd5e1",
+      resize: "vertical",
+      marginBottom: "10px",
+    }}
+  />
+)}
+
+{bookingError && (
+  <div
+    style={{
+      color: "#991b1b",
+      background: "#fee2e2",
+      padding: "8px 12px",
+      borderRadius: "6px",
+      fontSize: "13px",
+      marginBottom: "10px",
+    }}
+  >
+    {bookingError}
+  </div>
+)}
+
+{isOwner ? (
+  <button disabled style={{ opacity: 0.6, cursor: "not-allowed" }}>
+    Your Service Listing
+  </button>
+) : (
+  <button
+    onClick={handleBooking}
+    disabled={bookMutation.isPending}
+  >
+    {bookMutation.isPending
+      ? "Sending Request..."
+      : "Request Booking (Pay on Campus)"}
+  </button>
+)}
+
           </div>
         </div>
       )}

@@ -1,5 +1,4 @@
 export const INITIAL_STATE = {
-  userId: JSON.parse(localStorage.getItem("currentUser"))?._id,
   title: "",
   cat: "tutoring",
   cover: "",
@@ -7,11 +6,11 @@ export const INITIAL_STATE = {
   desc: "",
   shortTitle: "",
   shortDesc: "",
-  deliveryTime: 0,
+  deliveryTime: 1,
   revisionNumber: 0,
   features: [],
-  price: 0,
-  campus: JSON.parse(localStorage.getItem("currentUser"))?.university || "",
+  price: 5,
+  campus: "",
   deliveryType: "online",
 };
 

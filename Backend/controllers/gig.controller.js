@@ -16,9 +16,14 @@ export const createGig = async (req, res, next) => {
       }
     }
 
+    const { userId: _ignoredUserId, totalStars: _ts, starNumber: _sn, avgRating: _ar, sales: _s, ...safeBody } = req.body;
+
     const newGig = new Gig({
+      ...safeBody,
       userId: req.userId,
-      ...req.body,
+      price: Number(req.body.price) || 0,
+      deliveryTime: Number(req.body.deliveryTime) || 1,
+      revisionNumber: Number(req.body.revisionNumber) || 0,
       ...(gigCampus && { campus: gigCampus }),
     });
 
@@ -105,6 +110,10 @@ export const getGig = async (req, res, next) => {
 };
 
 export const getGigs = async (req, res, next) => {
+  // The gig schema now includes totalStars, starNumber, and avgRating.
+  // These fields are returned automatically because we send the full document.
+  // No additional projection is required, but the comment clarifies the intent.
+
   const q = req.query;
   const filters = {
     ...(q.userId && { userId: q.userId }),

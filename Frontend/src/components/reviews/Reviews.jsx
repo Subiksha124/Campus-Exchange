@@ -1,5 +1,6 @@
 ﻿import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, {useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import newRequest from "../../utils/newRequest";
 import Review from "../review/Review";
 import "./Reviews.scss";
@@ -19,11 +20,14 @@ const Reviews = ({ gigId }) => {
   });
 
   // 2. Check if current user has a completed order for this service
-  const { data: userOrders } = useQuery({
-    queryKey: ["ordersForReview", gigId],
-    queryFn: () => newRequest.get(`/orders`).then((res) => res.data),
-    enabled: !!currentUser,
-  });
+  const currentUserId = currentUser?._id || currentUser?.id;
+
+const { data: userOrders } = useQuery({
+  queryKey: ["ordersForReview", gigId, currentUserId],
+  queryFn: () => newRequest.get(`/orders`).then((res) => res.data),
+  enabled: !!currentUserId,
+  refetchOnMount: "always",
+});
 
   const hasCompletedOrder = userOrders?.some(
     (order) => order.gigId === gigId && order.buyerId === currentUser?._id && order.status === "completed"
@@ -54,6 +58,20 @@ const Reviews = ({ gigId }) => {
     },
   });
 
+//=======for reviews button====
+const { hash } = useLocation();
+
+useEffect(() => {
+  if (hash === "#reviews") {
+    document.getElementById("reviews")?.scrollIntoView({
+    
+    behavior: "smooth",
+    });
+  }
+}, [hash]);
+//=========----------==========
+
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setFeedback({ success: null, error: null });
@@ -67,7 +85,7 @@ const Reviews = ({ gigId }) => {
   };
 
   return (
-    <div className="reviews">
+    <div className="reviews" id="reviews">
       <div className="reviews-header">
         <h2>Verified Peer Reviews</h2>
         <span className="reviews-badge">🎓 Authentic Campus Feedback</span>

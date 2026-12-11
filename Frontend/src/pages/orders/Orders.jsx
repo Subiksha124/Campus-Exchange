@@ -320,7 +320,24 @@ const Orders = () => {
                             Mark Completed
                           </button>
                         )}
-
+                        {/* Buyer Action: Leave Review on Completed Order */}
+                        {isBuyer && order.status === "completed" && (
+                          <Link
+                            to={`/gig/${order.gigId}#reviews`}
+                            style={{
+                              background: "#fef3c7",
+                              color: "#92400e",
+                              border: "1px solid #f59e0b",
+                              padding: "6px 12px",
+                              borderRadius: "6px",
+                              fontWeight: 700,
+                              fontSize: "12px",
+                              textDecoration: "none",
+                            }}
+                          >
+                            ⭐ Leave Review
+                          </Link>
+                        )}
                         {/* Buyer/Seller Action: Cancel pending */}
                         {order.status === "pending" && isBuyer && (
                           <button

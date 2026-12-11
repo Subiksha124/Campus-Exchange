@@ -10,14 +10,7 @@ export const createMessage = async (req, res, next) => {
     }
 
     // Verify conversation existence and participant authorization
-    const conversation = await Conversation.findOne({ id: conversationId });
-    if (!conversation) {
-      return next(createError(404, "Conversation not found!"));
-    }
-
-    if (conversation.sellerId !== req.userId && conversation.buyerId !== req.userId) {
-      return next(createError(403, "You are not authorized to send messages in this conversation!"));
-    }
+    
 
     const newMessage = new Message({
       conversationId,
@@ -27,8 +20,10 @@ export const createMessage = async (req, res, next) => {
 
     const savedMessage = await newMessage.save();
 
+    const conversation=req.conversation;
     // Mark unread for the recipient
-    const isUserSeller = conversation.sellerId === req.userId;
+        const isUserSeller=req.conversationRole==="seller";
+
     conversation.readBySeller = isUserSeller;
     conversation.readByBuyer = !isUserSeller;
     conversation.lastMessage = desc.trim();
@@ -45,14 +40,7 @@ export const getMessages = async (req, res, next) => {
     const conversationId = req.params.id;
 
     // Verify authorization: User must be a participant
-    const conversation = await Conversation.findOne({ id: conversationId });
-    if (!conversation) {
-      return next(createError(404, "Conversation not found!"));
-    }
-
-    if (conversation.sellerId !== req.userId && conversation.buyerId !== req.userId) {
-      return next(createError(403, "You are not authorized to read messages from this conversation!"));
-    }
+    const conversation = req.conversation;
 
     const messages = await Message.find({ conversationId }).sort({ createdAt: 1 });
     res.status(200).json(messages);
